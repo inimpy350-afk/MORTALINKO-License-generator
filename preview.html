@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORTALINKO License Generator</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080810;
+  --panel: #11111d;
+  --text: #f5f5ff;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 35px 16px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(
+    #ff00cc, #7c3aed, #00e5ff,
+    #00ff88, #ffcc00, #ff00cc
+  );
+  animation: rotate 12s linear infinite;
+  filter: blur(100px);
+  opacity: .16;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: clamp(35px, 8vw, 58px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(
+    90deg, #ff00cc, #8b5cf6, #00e5ff, #00ff88
+  );
+  background-size: 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: rgb 5s linear infinite;
+}
+
+@keyframes rgb {
+  to { background-position: 300%; }
+}
+
+.subtitle {
+  color: #9999ae;
+  margin-top: 10px;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.card {
+  background: rgba(17,17,29,.92);
+  border: 1px solid #34304e;
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 30px #8b5cf622;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: #9b5cff;
+  box-shadow: 0 0 35px #8b5cf644;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 22px;
+  color: #c4b5fd;
+}
+
+.field {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  color: #c7c7d7;
+  font-size: 13px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #090912;
+  border: 1px solid #34344c;
+  border-radius: 9px;
+  padding: 13px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: .25s;
+}
+
+input:focus, textarea:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 12px #a855f755;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.preview {
+  background: #080810;
+  border: 1px solid #8b5cf6;
+  border-radius: 12px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.status {
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #ddd6fe;
+  font-family: Consolas, monospace;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 17px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(90deg,#9333ea,#2563eb,#06b6d4);
+  background-size: 200%;
+  transition: .25s;
+}
+
+button:hover {
+  background-position: right;
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px #8b5cf688;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+footer {
+  text-align: center;
+  color: #66667a;
+  font-size: 11px;
+  margin-top: 30px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 500px) {
+  .card { padding: 19px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">MORTALINKO</div>
+  <div class="subtitle">LICENSE GENERATOR · RGB EDITION</div>
+</header>
+
+<section class="card">
+  <h2>01 / LICENSE CONFIGURATION</h2>
+
+  <div class="field">
+    <label for="username">YOUR USERNAME</label>
+    <input id="username" value="inimpy350-afk">
+  </div>
+
+  <div class="field">
+    <label for="project">PROJECT NAME</label>
+    <input id="project" value="My Repository">
+  </div>
+
+  <div class="field">
+    <label for="year">COPYRIGHT YEAR</label>
+    <input id="year" type="number" value="2026">
+  </div>
+
+  <div class="field">
+    <label for="rules">LICENSE RULES</label>
+    <textarea id="rules">No copying, redistributing, modifying or claiming ownership without permission.</textarea>
+  </div>
+</section>
+
+<section class="card">
+  <h2>02 / LIVE LICENSE PREVIEW</h2>
+
+  <div class="preview">
+    <div class="preview-top">
+      <span class="status">● LIVE PREVIEW</span>
+      <span>📄</span>
+    </div>
+    <pre id="output"></pre>
+  </div>
+
+  <button id="copyBtn">📋 COPY LICENSE</button>
+</section>
+
+<footer>
+  MORTALINKO STUDIO · CREATED BY INIMPA
+</footer>
+
+</div>
+
+<script>
+const username = document.getElementById("username");
+const project = document.getElementById("project");
+const year = document.getElementById("year");
+const rules = document.getElementById("rules");
+const output = document.getElementById("output");
+const copyBtn = document.getElementById("copyBtn");
+
+function generateLicense() {
+  const license = `(MORTALINKO LICENSE MADE BY INIMPA)
+
+Copyright (c) ${year.value} ${username.value}
+
+PROJECT: ${project.value}
+
+This file is licensed through the MORTALINKO License.
+
+All files contained in this repository are owned by ${username.value}.
+
+LICENSE RULES:
+${rules.value}
+
+Unauthorized use may result in legal action where applicable.
+
+ALL RIGHTS RESERVED.`;
+
+  output.textContent = license;
+  return license;
+}
+
+[username, project, year, rules].forEach(input => {
+  input.addEventListener("input", generateLicense);
+});
+
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(generateLicense());
+    copyBtn.textContent = "✓ LICENSE COPIED!";
+    setTimeout(() => {
+      copyBtn.textContent = "📋 COPY LICENSE";
+    }, 2000);
+  } catch {
+    const selection = document.createElement("textarea");
+    selection.value = generateLicense();
+    document.body.appendChild(selection);
+    selection.select();
+    document.execCommand("copy");
+    selection.remove();
+    copyBtn.textContent = "✓ LICENSE COPIED!";
+    setTimeout(() => {
+      copyBtn.textContent = "📋 COPY LICENSE";
+    }, 2000);
+  }
+});
+
+generateLicense();
+</script>
+
+</body>
+</html>
