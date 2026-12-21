@@ -1,0 +1,1 @@
+Official mortalinko license generator
